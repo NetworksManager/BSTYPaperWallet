@@ -82,7 +82,7 @@ The page carries its own tests. Add one of these to the address:
 | `?testnet=true` | Switches to GlobalBoost testnet addresses and keys. |
 | `?culture=es` | Opens the page in a given language (`en`, `es`, `fr`, `el`, `it`, `de`, `cs`, `hu`, `jp`, `zh-cn`, `ru`). |
 
-The address and key formats follow `src/kernel/chainparams.cpp` in [GlobalBoost-Y](https://github.com/GlobalBoost/GlobalBoost-Y): address version 77 and private key version 128 on mainnet, 65 and 193 on testnet.
+The address and key formats follow `src/kernel/chainparams.cpp` in [GlobalBoost-Y](https://bitbucket.org/globalboost/globalboost-y): address version 77 and private key version 128 on mainnet, 65 and 193 on testnet.
 
 ## Look and feel
 
@@ -93,20 +93,22 @@ The page shares its colors, typefaces, navigation and footer with [globalboost.a
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole wallet. This one file is all you need to run it. |
-| `CNAME` | Tells GitHub Pages to serve the site at `paperwallet.globalboost.ai`. |
+| `.htaccess` | Web server settings for the site: HTTPS only, and the same no-outside-connections rule as the page, sent as headers, plus a rule that stops other sites from framing it. |
+| `CNAME` | The custom domain for GitHub Pages, which served the site until December 2026. The current hosting doesn't use it. |
 | `apple-touch-icon.png` | The icon phones use when the site is added to a home screen. |
 | `paper wallet example.PNG` | The picture at the top of this page. |
 | `LICENSE` | The license and the notices for the code and typefaces inside `index.html`. |
 
 ## How the site is published
 
-The site is served by GitHub Pages straight from this repository.
+The site is served from GlobalBoost's cPanel web hosting.
 
-1. The `CNAME` file in this repository holds the address `paperwallet.globalboost.ai`.
-2. In the repository settings, under **Pages**, the source is **Deploy from a branch**, branch `main`, folder `/ (root)`, and the custom domain is `paperwallet.globalboost.ai` with **Enforce HTTPS** switched on.
-3. The DNS for `globalboost.ai` has a `CNAME` record with the name `paperwallet` that points to `globalboost.github.io`.
+1. In cPanel, the domain `paperwallet.globalboost.ai` has its own folder, also named `paperwallet.globalboost.ai`.
+2. That folder holds `index.html`, `apple-touch-icon.png` and `.htaccess` from this repository.
+3. The DNS for `globalboost.ai` has an `A` record with the name `paperwallet` that points to the hosting's IP address.
+4. The certificate comes from Let's Encrypt through acme.sh, which renews it automatically.
 
-Every change to `index.html` on the `main` branch goes live within a few minutes.
+To publish a change, upload the changed files to that folder with cPanel's File Manager. Install the certificate before `.htaccess` on a new host, because it sends every visit to HTTPS.
 
 ## Credits
 
