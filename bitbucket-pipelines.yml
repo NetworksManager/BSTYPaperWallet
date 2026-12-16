@@ -1,0 +1,41 @@
+# BSTY Paper Wallet on Bitbucket Pipelines: copies the repository to GitLab, nothing else.
+#
+# Every push to main and every tag is copied to gitlab.com/globalboost-group.
+# Bitbucket's cloud runners never compile, test or run anything from this repository here.
+# Pipelines > Run pipeline > "custom: copy-to-gitlab" copies it by hand.
+
+definitions:
+  steps:
+    # Copies every branch and tag to GitLab (a backup when Bitbucket is down). It only runs
+    # git push: nothing is built or run. Set up once:
+    #   GitLab: a personal access token with the write_repository scope, from the account
+    #     that owns gitlab.com/globalboost-group.
+    #   Bitbucket: Workspace settings > Workspace variables > GITLAB_TOKEN (Secured).
+    # The project defaults to gitlab.com/globalboost-group/<this repository's name>; a
+    # GITLAB_PROJECT repository variable (group/project) overrides it. Without GITLAB_TOKEN
+    # the step does nothing. GitLab must not run pipelines on the copy: CI/CD is turned off there.
+    - step: &copy-to-gitlab
+        name: Copy to GitLab
+        image: atlassian/default-image:4
+        clone:
+          depth: full
+        script:
+          - if [ -z "${GITLAB_TOKEN:-}" ]; then echo "GITLAB_TOKEN is not set, so nothing is copied to GitLab."; exit 0; fi
+          - PROJECT="${GITLAB_PROJECT:-globalboost-group/$BITBUCKET_REPO_SLUG}"
+          - git fetch --quiet origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*'
+          - REFS=$(git for-each-ref --format='refs/remotes/origin/%(refname:lstrip=3):refs/heads/%(refname:lstrip=3)' refs/remotes/origin | grep -v ':refs/heads/HEAD$')
+          - echo "Copying $(echo "$REFS" | wc -l) branches and $(git tag | wc -l) tags to gitlab.com/$PROJECT"
+          - git push "https://oauth2:${GITLAB_TOKEN}@gitlab.com/${PROJECT}.git" $REFS --tags
+
+pipelines:
+  branches:
+    'main':
+      - step: *copy-to-gitlab
+
+  tags:
+    '*':
+      - step: *copy-to-gitlab
+
+  custom:
+    copy-to-gitlab:
+      - step: *copy-to-gitlab
