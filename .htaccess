@@ -9,9 +9,11 @@ RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 <IfModule mod_headers.c>
-  # The same rules as the page's own Content-Security-Policy (nothing may load from or
-  # be sent to any other site), plus frame-ancestors so no other site can frame the page.
-  Header always set Content-Security-Policy "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; worker-src blob:; child-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  # The same rules as the page's own Content-Security-Policy: nothing may load from or be sent
+  # to any other site, except https images. The page takes that exception away again before it
+  # makes any key (see the networklock script in index.html). frame-ancestors stops other sites
+  # from framing the page.
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: https:; font-src data:; worker-src blob:; child-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
   Header always set X-Frame-Options "DENY"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "no-referrer"

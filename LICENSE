@@ -38,6 +38,9 @@ file, next to its code:
   window.QRCode           MIT License
   window.Bitcoin          MIT License
   window.Crypto_scrypt    MIT License
+  window.GBKeys           MIT License. Built from tools/gbkeys.src.js, with these libraries inside:
+                          @noble/curves, @noble/hashes and @scure/base
+                          Copyright (c) 2022 Paul Miller (https://paulmillr.com)
 
 index.html also embeds two typefaces. Both are licensed under the SIL Open Font
 License, Version 1.1 (https://openfontlicense.org):
