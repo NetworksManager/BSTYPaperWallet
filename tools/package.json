@@ -1,0 +1,22 @@
+{
+  "name": "bsty-paper-wallet-tools",
+  "private": true,
+  "description": "Rebuilds the GBKeys library that is embedded in index.html, and checks it.",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild gbkeys.src.js --bundle --format=iife --target=es2020 --legal-comments=inline --charset=ascii --outfile=gbkeys.js",
+    "embed": "npm run build && node embed.mjs",
+    "test": "npm run build && node check.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.2",
+    "@noble/hashes": "2.5.1",
+    "@scure/base": "2.5.1"
+  },
+  "devDependencies": {
+    "@scure/btc-signer": "2.5.0",
+    "bitcoinjs-lib": "7.0.5",
+    "esbuild": "0.28.2",
+    "tiny-secp256k1": "2.2.5"
+  }
+}
