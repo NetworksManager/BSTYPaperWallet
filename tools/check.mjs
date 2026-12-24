@@ -72,5 +72,15 @@ for (let i = 0; i < count; i++) {
     throws('one changed letter', () => K.decodeSegwit('gb', a.taproot.slice(0, at) + ch + a.taproot.slice(at + 1)));
   }
 }
+// 6. The page is still one file that loads nothing from outside, with both printed designs
+const policies = [...page.matchAll(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/g)].map((x) => x[1]);
+is('one policy, unchanged', policies.join(' | '), "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: https:; font-src data:; worker-src blob:; child-src blob:; base-uri 'none'; form-action 'none'");
+is('the lock leaves only pictures from this page', page.includes('meta.setAttribute("content", "img-src data: blob:");'), true);
+is('the lock runs before every other script', page.indexOf('<script') === page.indexOf('<script id="networklock">'), true);
+const outside = page.match(/<(?:script|img|image|iframe|source|audio|video|object|embed)\b[^>]*\s(?:src|href|data)="(?!data:|#)[^"]*"|<link rel="(?:stylesheet|preload|preconnect|dns-prefetch)|@import/gi) || [];
+outside.push(...(page.match(/\burl\((?!data:|#)[^)]*\)/g) || []));
+is('nothing is loaded from outside', outside.join(' '), '');
+for (const design of ['modern', 'classic']) is(`the ${design} design can be chosen`, page.includes(`name="design" id="design${design}" value="${design}"`), true);
+
 console.log(`${pass} checks passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
