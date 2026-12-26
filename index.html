@@ -11328,6 +11328,13 @@ code{font-family:var(--mono);font-size:.88em;color:var(--text)}
 .nav__logo svg{width:32px;height:32px}
 .nav__links{display:flex;gap:1rem;overflow-x:auto;scrollbar-width:none;font-size:.855rem;font-weight:500;flex:1;min-width:0}
 .nav__links::-webkit-scrollbar{display:none}
+/* the site address sits under the brand name, so every link fits beside it */
+.nav .lockup{line-height:1.05}
+.nav .lockup__site{display:block;margin:.1rem 0 0;font-size:.74rem;line-height:1}
+@media (max-width:1340px){
+  .nav__inner{gap:1rem}
+  .nav__links{gap:.72rem;font-size:.82rem}
+}
 .nav__links a{text-decoration:none;color:var(--soft);white-space:nowrap;padding:.3rem 0;border-bottom:1.5px solid transparent}
 .nav__links a:hover{color:var(--text);border-bottom-color:var(--violet)}
 .nav__links a.nav__here{color:var(--text);border-bottom-color:var(--cyan)}
@@ -11796,8 +11803,6 @@ body.started #guard{display:grid}
   .pairs dd{margin-bottom:.6rem}
 }
 @media (max-width:620px){
-  .nav .lockup__site{display:block;margin:.1rem 0 0;font-size:.74rem;line-height:1}
-  .nav .lockup{line-height:1.05}
   .nav__inner{gap:.8rem}
   #guard{grid-template-columns:1fr}
   #guard li + li{border-left:0;border-top:1px solid var(--line)}
@@ -11847,6 +11852,7 @@ body.started #guard{display:grid}
 			<a class="lockup nav__logo" href="https://globalboost.ai/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 384 379" aria-hidden="true" focusable="false"><use href="#gbroundel"/></svg><span>GlobalBoost <span class="lockup__site">GlobalBoost.ai</span></span></a>
 			<div class="nav__links">
 				<a class="nav__here" href="#main" aria-current="page">Paper wallet</a>
+				<a href="https://burner.globalboost.ai" target="_blank" rel="noopener noreferrer">Burner wallet</a>
 				<a href="https://globalboost.ai/#chain" target="_blank" rel="noopener noreferrer">The chain</a>
 				<a href="https://globalboost.ai/#privacy" target="_blank" rel="noopener noreferrer">Privacy stack</a>
 				<a href="https://globalboost.ai/#studio" target="_blank" rel="noopener noreferrer">Studio</a>
@@ -12711,6 +12717,7 @@ Pool part  B3AABA0EADB88C54AE48C74B7BA51DD1CA852DFECFF5E372C89E962AC3D28979</pre
 					<ul>
 						<li><a href="https://studio.globalboost.ai" target="_blank" rel="noopener noreferrer">GlobalBoost Studio</a></li>
 						<li><a href="https://bitbucket.org/globalboost/globalboost-studio" target="_blank" rel="noopener noreferrer">Studio source (MIT)</a></li>
+						<li><a href="https://burner.globalboost.ai" target="_blank" rel="noopener noreferrer">GlobalBoost Burner</a></li>
 						<li><a href="https://boostr.live" target="_blank" rel="noopener noreferrer">Boostr</a></li>
 						<li><a href="https://globalboost.store" target="_blank" rel="noopener noreferrer">GlobalBoost Connect</a></li>
 						<li><a href="https://inscribe.globalboost.info" target="_blank" rel="noopener noreferrer">RUNES inscriptions</a></li>
